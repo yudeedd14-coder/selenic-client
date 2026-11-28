@@ -249,13 +249,14 @@
         <details><summary>Does it change the game or give advantages?</summary><p>No. Selenic launches the normal Roblox player. Mods only change things like the mouse cursor picture, the Roblox logo and Roblox's own settings (FastFlags).</p></details>
         <details><summary>Which Windows versions work?</summary><p>Windows 11, and Windows 10 version 1809 (October 2018) or newer, 64-bit. Settings → Check for updates also tells you if a new version works on your PC.</p></details>
         <details><summary>Mac or Linux?</summary><p>Coming soon.</p></details>
+        <details><summary>Can I share or reuse Selenic Client?</summary><p>You can download and use it for free. Please share the link to this website instead of the file. Copying, changing or re-uploading the app or its code isn't allowed. See the <a href="https://github.com/yudeedd14-coder/selenic-client/blob/main/LICENSE">license</a>.</p></details>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
-      <span>© <span id="yr"></span> Selenic Client</span>
+      <span>© 2026 Selenic. All rights reserved. · <a href="https://github.com/yudeedd14-coder/selenic-client/blob/main/LICENSE">License</a></span>
       <span>Selenic Client is a fan-made app. It isn't made by or affiliated with Roblox Corporation.</span>
     </div>
   </footer>
@@ -274,7 +275,6 @@
     const ua = navigator.userAgent;
     if (/Mac OS X|Macintosh/.test(ua) && !/Windows/.test(ua)) pick(document.getElementById('t-mac'));
     else if (/Linux|X11/.test(ua) && !/Android/.test(ua)) pick(document.getElementById('t-lin'));
-    document.getElementById('yr').textContent = new Date().getFullYear();
 
     // The newest installer from this site's GitHub releases (works on <user>.github.io/<repo>/).
     (async () => {
