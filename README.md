@@ -2,7 +2,7 @@
 
 A faster, nicer way to play Roblox on Windows: events and free UGC, Selenic Friends and chat, a private avatar try-on room, mods, and a classic Roblox look.
 
-**Download:** https://yudeedd14-coder.github.io/selenic-client/
+**Download:** https://selenic.pages.dev
 
 - Windows 11, or Windows 10 version 1809 or newer (64-bit)
 - macOS and Linux: coming soon
