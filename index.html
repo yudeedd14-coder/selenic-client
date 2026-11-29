@@ -32,7 +32,12 @@
     .nav nav { margin-left: auto; display: flex; gap: 20px; }
     .nav nav a { text-decoration: none; color: var(--muted); font-weight: 600; }
     .nav nav a:hover { color: var(--text); }
-    @media (max-width: 640px) { .nav nav a:not(.go) { display: none; } }
+    .nav nav { align-items: center; }
+    .nav nav a.social { display: inline-flex; align-items: center; gap: 6px; }
+    .nav nav a.social svg { width: 20px; height: 20px; fill: currentColor; }
+    .nav nav a.yt:hover { color: #ff4e45; }
+    .nav nav a.dc:hover { color: #8b9cff; }
+    @media (max-width: 640px) { .nav nav a:not(.go):not(.social) { display: none; } .nav nav a.social span { display: none; } .nav nav { gap: 14px; } }
 
     /* buttons */
     .btn-dl { display: inline-flex; align-items: center; gap: 12px; background: var(--green); color: #fff; text-decoration: none; border: 0; cursor: pointer;
@@ -122,6 +127,34 @@
     details[open] summary::after { content: '–'; }
     details p { margin: 0 0 16px; color: #c3c9d6; }
 
+    /* Selenic Taskbar add-on */
+    .addon-tag { font-size: 14px; font-weight: 800; vertical-align: middle; padding: 3px 10px; border-radius: 999px; background: rgba(139,92,246,.18); color: #c4b5fd; }
+    .addon-tag.unstable { background: rgba(245,158,11,.18); color: #fcd34d; }
+    .addon { display: grid; grid-template-columns: 220px 1fr; gap: 30px; align-items: center; }
+    @media (max-width: 720px) { .addon { grid-template-columns: 1fr; } }
+    .addon-demo { height: 150px; border-radius: 12px; background: linear-gradient(180deg, #0b0d12 70%, #1a1d26 70%); position: relative; }
+    .addon-tile { position: absolute; left: 50%; bottom: 7px; transform: translateX(-50%); width: 34px; height: 34px; border-radius: 8px; background: #15151b;
+      box-shadow: 0 0 0 1px #4b3a8c, 0 0 18px rgba(0,162,255,.45); display: grid; place-items: center; animation: addon-spin 3.2s infinite; }
+    .addon-tile img { width: 24px; height: 24px; }
+    @keyframes addon-spin { 0%, 55% { transform: translateX(-50%) rotate(0); } 75% { transform: translateX(-50%) rotate(620deg); } 100% { transform: translateX(-50%) rotate(720deg); } }
+    @media (prefers-reduced-motion: reduce) { .addon-tile { animation: none; } }
+    .addon-list { margin: 0 0 22px; padding-left: 20px; color: #cfd5e2; display: grid; gap: 8px; }
+
+    /* versions */
+    .versions-btn { margin-top: 16px; background: none; border: 1px solid var(--line); color: var(--muted); font: inherit; font-weight: 700; font-size: 15px;
+      padding: 7px 14px; border-radius: 8px; cursor: pointer; }
+    .versions-btn:hover { color: var(--text); border-color: #3a4152; }
+    .versions { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .versions.hidden { display: none; }
+    .ver { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; background: #141821; border: 1px solid var(--line); }
+    .ver .v { font-weight: 800; }
+    .ver .d { color: var(--muted); font-size: 14px; flex: 1; }
+    .ver .tag { font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(2,183,87,.15); color: #6ee7a8; }
+    .ver .tag.old { background: #1f2533; color: #9aa3b5; }
+    .ver a { color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; background: #232a3a; padding: 6px 12px; border-radius: 7px; }
+    .ver a:hover { background: #2d3548; }
+    .ver-note { color: var(--muted); font-size: 14px; margin: 2px 2px 0; }
+
     footer { padding: 34px 0 46px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
     footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
   </style>
@@ -133,6 +166,10 @@
       <nav>
         <a href="#features">Features</a>
         <a href="#faq">FAQ</a>
+        <a class="social yt" href="https://www.youtube.com/channel/UCz63yc2hVusOzL6e3SZ0TiA" target="_blank" rel="noopener" title="Selenic on YouTube" aria-label="Selenic on YouTube">
+          <svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg><span>YouTube</span></a>
+        <a class="social dc" href="https://discord.com/channels/1576297171509059635/1576310981355905166" target="_blank" rel="noopener" title="Selenic Discord server" aria-label="Selenic Discord server">
+          <svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 0 0 6 3l1.3-2a12.7 12.7 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.7 19.7 0 0 0 6-3c.5-5.2-.9-9.7-3.6-13.7zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg><span>Discord</span></a>
         <a class="go" href="#download">Download</a>
       </nav>
     </div>
@@ -217,6 +254,8 @@
                 <span>Download <span data-version-btn></span></span>
               </a>
               <div class="req" data-dl-info></div>
+              <button class="versions-btn" id="versions-btn" aria-expanded="false">Versions ▾</button>
+              <div class="versions hidden" id="versions"></div>
             </div>
             <div>
               <ol class="steps">
@@ -239,6 +278,61 @@
       </div>
     </section>
 
+    <section id="start-button">
+      <div class="wrap">
+        <h2>Selenic Start Button <span class="addon-tag unstable">Unstable</span></h2>
+        <p class="sub">Put the Selenic icon on your Windows 11 Start button. It's a Windhawk mod and still being worked on.</p>
+        <div class="panel addon">
+          <div class="addon-demo" aria-hidden="true"><div class="addon-tile"><img src="logo.png" alt=""></div></div>
+          <div>
+            <ul class="addon-list">
+              <li>Your Selenic icon (and icon color) on the real Start button.</li>
+              <li>Click Start or press the Windows key: it spins and glows Selenic blue, then spins back into place when Start closes.</li>
+              <li>Runs inside the taskbar with <a href="https://windhawk.net" target="_blank" rel="noopener" style="color:#9ecbff">Windhawk</a> (free, open source). Turn the mod off any time to get the normal Start button back.</li>
+              <li><b>Unstable:</b> Windows 11 only, may not work on every Windows version, and Windows' hover highlight on the Start button is hidden.</li>
+            </ul>
+            <a class="btn-dl" href="selenic-start-button.wh.cpp" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+              Download the mod <span>(18 KB)</span>
+            </a>
+            <div class="req">Windows 11 · needs Windhawk · works best with Selenic Client installed</div>
+            <ol class="steps" style="margin-top:22px">
+              <li>Install <b>Windhawk</b> from windhawk.net.</li>
+              <li>In Windhawk click <b>Create a new mod</b>, delete the example code, and paste everything from <b>selenic-start-button.wh.cpp</b> (open it with Notepad).</li>
+              <li>Click <b>Compile mod</b>, then <b>Exit editing mode</b>.</li>
+              <li>Restart Windows Explorer (Task Manager → Windows Explorer → Restart).</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selenic Taskbar section: hidden until the add-on is finished.
+    <section id="taskbar">
+      <div class="wrap">
+        <h2>Selenic Taskbar <span class="addon-tag">Optional add-on</span></h2>
+        <p class="sub">Put the Selenic icon on your Windows Start button.</p>
+        <div class="panel addon">
+          <div class="addon-demo" aria-hidden="true"><div class="addon-tile"><img src="logo.png" alt=""></div></div>
+          <div>
+            <ul class="addon-list">
+              <li>Your Selenic icon (and icon color) on the Start button.</li>
+              <li>Click it or press the Windows key: it spins and glows Selenic blue, then spins back into place when Start closes.</li>
+              <li>A separate small download (10.7 MB), so it's only on PCs that want it. Starts with Windows.</li>
+              <li>Off while gaming: it switches itself off completely while Roblox or any fullscreen game runs, for max performance (you can change this in Selenic Client).</li>
+              <li>Remove it any time: Selenic Client → Settings → Appearance → Uninstall, or Windows Settings → Apps.</li>
+            </ul>
+            <a class="btn-dl" id="taskbar-dl" href="https://github.com/yudeedd14-coder/selenic-client/releases/latest/download/SelenicTaskbarSetup.exe">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+              Download Selenic Taskbar <span id="taskbar-size">(10.7 MB)</span>
+            </a>
+            <div class="req" id="taskbar-info">Windows 11 / 10 · 64-bit · 10.7 MB · works best with Selenic Client installed</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    -->
     <section id="faq">
       <div class="wrap" style="max-width:860px">
         <h2>FAQ</h2>
@@ -276,19 +370,23 @@
     if (/Mac OS X|Macintosh/.test(ua) && !/Windows/.test(ua)) pick(document.getElementById('t-mac'));
     else if (/Linux|X11/.test(ua) && !/Android/.test(ua)) pick(document.getElementById('t-lin'));
 
-    // The newest installer from this site's GitHub releases (works on <user>.github.io/<repo>/).
+    // The newest installer from the GitHub releases (the same on github.io, pages.dev or any other address).
     (async () => {
-      const host = location.hostname.match(/^([^.]+)\.github\.io$/i);
-      const repo = location.pathname.split('/').filter(Boolean)[0];
-      if (!host || !repo) return;
-      const owner = host[1];
+      const owner = 'yudeedd14-coder', repo = 'selenic-client';
       const direct = `https://github.com/${owner}/${repo}/releases/latest/download/SelenicClientSetup.exe`;
       for (const a of document.querySelectorAll('[data-dl]')) if (a.closest('.panel') || /Windows/.test(ua)) a.href = direct;
       try {
         const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/releases/latest`);
         if (!r.ok) return;
         const rel = await r.json();
-        const asset = (rel.assets || []).find((x) => /\.exe$/i.test(x.name));
+        const asset = (rel.assets || []).find((x) => /^SelenicClientSetup\.exe$/i.test(x.name)) || (rel.assets || []).find((x) => /\.exe$/i.test(x.name) && !/Taskbar/i.test(x.name));
+        const addon = (rel.assets || []).find((x) => /^SelenicTaskbarSetup\.exe$/i.test(x.name));
+        if (addon && document.getElementById('taskbar-dl')) {
+          document.getElementById('taskbar-dl').href = addon.browser_download_url;
+          const mb = (addon.size / 1048576).toFixed(1);
+          document.getElementById('taskbar-size').textContent = `(${mb} MB)`;
+          document.getElementById('taskbar-info').textContent = `Windows 11 / 10 · 64-bit · ${mb} MB · works best with Selenic Client installed`;
+        }
         const v = (rel.tag_name || '').replace(/^v/i, '');
         if (v) {
           document.querySelector('[data-version]').textContent = 'Version ' + v;
@@ -301,6 +399,42 @@
           document.querySelector('[data-dl-info]').textContent = `Released ${when}`;
         }
       } catch { /* the direct link above still works */ }
+    })();
+
+    // "Versions": every Selenic release, newest first (from GitHub).
+    (() => {
+      const btn = document.getElementById('versions-btn'), box = document.getElementById('versions');
+      let loaded = false;
+      btn.addEventListener('click', async () => {
+        const open = box.classList.toggle('hidden') === false;
+        btn.setAttribute('aria-expanded', open);
+        btn.textContent = open ? 'Versions ▴' : 'Versions ▾';
+        if (!open || loaded) return;
+        box.textContent = 'Loading versions…';
+        try {
+          const r = await fetch('https://api.github.com/repos/yudeedd14-coder/selenic-client/releases?per_page=30');
+          const rels = (await r.json()).filter((x) => !x.draft && !x.prerelease);
+          box.replaceChildren();
+          rels.forEach((rel, i) => {
+            const exe = (rel.assets || []).find((a) => /\.exe$/i.test(a.name) && !/Taskbar/i.test(a.name));
+            const row = document.createElement('div'); row.className = 'ver';
+            const v = document.createElement('span'); v.className = 'v'; v.textContent = 'Version ' + (rel.tag_name || '').replace(/^v/i, '');
+            const tag = document.createElement('span'); tag.className = 'tag' + (i ? ' old' : ''); tag.textContent = i ? 'Older' : 'Latest';
+            const d = document.createElement('span'); d.className = 'd';
+            d.textContent = new Date(rel.published_at).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }) + (exe ? ` · ${Math.round(exe.size / 1048576)} MB` : '');
+            row.append(v, tag, d);
+            if (exe) { const a = document.createElement('a'); a.href = exe.browser_download_url; a.textContent = 'Download'; row.append(a); }
+            box.append(row);
+          });
+          if (rels.length > 1) {
+            const n = document.createElement('p'); n.className = 'ver-note';
+            n.textContent = 'Older versions show a red "New Selenic Update Available" bar when you open them (from version 0.5.0 on).';
+            box.append(n);
+          }
+          if (!rels.length) box.textContent = 'No versions found.';
+          loaded = true;
+        } catch { box.textContent = "Couldn't load the versions. Try again in a moment."; }
+      });
     })();
   </script>
 </body>
